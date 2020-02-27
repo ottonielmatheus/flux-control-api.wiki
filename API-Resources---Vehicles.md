@@ -153,7 +153,7 @@ The vehicle is the most important entity in the system, since it will always be 
 ```javascript
 { "vehicle_added": { Vehicle } }
 ```
-- ###### 406 Not acceptable
+- ###### 406 Not Acceptable
 ```javascript
 { "message": "invalid_vehicle" }
 ```
@@ -177,7 +177,7 @@ The vehicle is the most important entity in the system, since it will always be 
 ```javascript
 { "message": "vehicle_changed" }
 ```
-- ###### 304 Not modified
+- ###### 304 Not Modified
 ```javascript
 { "message": "vehicle_not_changed" }
 ```
@@ -190,11 +190,11 @@ The vehicle is the most important entity in the system, since it will always be 
 **uri request:** `remove/1`
 
 **responses:**
-- ###### 200 Accepted 
+- ###### 202 Accepted 
 ```javascript
 { "message": "vehicle_deleted" }
 ```
-- ###### 304 Not modified
+- ###### 304 Not Modified
 ```javascript
 { "message": "vehicle_not_deleted" }
 ```
