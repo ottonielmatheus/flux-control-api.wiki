@@ -1,1 +1,206 @@
-a
+## Vehicles
+The vehicle is the most important entity in the system, since it will always be manipulated. They have unique identifications and belong to companies.
+
+| prop | type | description |
+|------|------|-------------|
+| **id** | int | used by the system for identification |
+| **number** | int | used to identify the a vehicle from a company |
+| **license_plate** | string | used to identify vehicle |
+| **company_id** | int | used to indicate which company it belongs to |
+| **created_at** | datetime | indicates the date this vehicle was entered into the system |
+| **inactive** | boolean | indicates whether the vehicle is active or not in the system |
+
+#### Client object
+```javascript
+{
+    "id": 1,
+    "number": 2020,
+    "license_plate": "ABC-1234",
+    "company_id": 3,
+    "created_at": "2020-02-20T01:20:00.000Z",
+    "inactive": 0
+}
+```
+### API
+#### `/api/vehicles`
+
+| authorized for | method | route | description |
+|----------------|:------:|-----|-------------|
+| all | **GET** | `/get/:id` | search for a specific vehicle |
+| all | **GET** | `/` | search for all vehicles |
+| all | **GET** | `/search?query=` | searches and filters all vehicles by a parameter |
+| all | **GET** | `/garage` | searches for all vehicles in the garage |
+| all | **POST** | `/arrival/:id` | register a vehicle entering in the garage |
+| all | **PUT** | `/departure/:id` | register a vehicle leaving the garage |
+| manager, admin | **POST** | `/add` | add a vehicle to the system |
+| manager, admin | **PATCH** | `/change` | updates a vehicle's data in the system |
+| manager, admin | **DELETE** | `/remove/:id` | inactivates a vehicle in the system |
+
+#### Requests & Responses
+##### **GET** `/get/:id` 
+**uri request:** `/get/1`
+
+**responses:**
+- ###### 200 OK
+```javascript
+{ "vehicle": { Vehicle } }
+```
+- ###### 404 Not Found
+```javascript
+{ "message": "vehicle_not_found" }
+```
+- ###### 500 Internal Server Error
+```javascript
+{ "error": "exception message" }
+```
+---
+##### **GET** `/` 
+**uri request:** `/`
+
+**responses:**
+- ###### 200 OK
+```javascript
+{ "items": [{ Vehicle }, ...] }
+```
+- ###### 404 Not Found
+```javascript
+{ "message": "no_vehicle_registered" }
+```
+- ###### 500 Internal Server Error
+```javascript
+{ "error": "exception message" }
+```
+---
+##### **GET** `/search?query=` 
+**uri request:** `/search?query=ABC`
+
+**responses:**
+- ###### 200 OK
+```javascript
+{ "items": [{ Vehicle }, ...] }
+```
+- ###### 404 Not Found
+```javascript
+{ "message": "vehicle_not_found" }
+```
+- ###### 500 Internal Server Error
+```javascript
+{ "error": "exception message" }
+```
+---
+##### **GET** `/garage` 
+**uri request:** `/garage`
+
+**responses:**
+- ###### 200 OK
+```javascript
+{ "items": [{ Vehicle }, ...] }
+```
+- ###### 404 Not Found
+```javascript
+{ "message": "empty_garage" }
+```
+- ###### 500 Internal Server Error
+```javascript
+{ "error": "exception message" }
+```
+---
+##### **POST** `/arrival/:id` 
+**uri request:** `/arrival/1`
+
+**responses:**
+- ###### 202 Accepted
+```javascript
+{ "message": "arrival_registered" }
+```
+- ###### 406 Not Acceptable
+```javascript
+{ "message": "arrival_not_registered" }
+```
+- ###### 500 Internal Server Error
+```javascript
+{ "error": "exception message" }
+```
+---
+##### **PUT** `/departure/:id` 
+**uri request:** `/departure/1`
+
+**responses:**
+- ###### 202 Accepted
+```javascript
+{ "message": "departure_registered" }
+```
+- ###### 406 Not Acceptable
+```javascript
+{ "message": "departure_not_registered" }
+```
+- ###### 500 Internal Server Error
+```javascript
+{ "error": "exception message" }
+```
+---
+##### **POST** `add/` 
+**body request:**
+```javascript
+{
+    "number": 2020,
+    "license_plate": "ABC-1234",
+    "company_id": 3
+}
+```
+**responses:**
+- ###### 201 Created
+```javascript
+{ "vehicle_added": { Vehicle } }
+```
+- ###### 406 Not acceptable
+```javascript
+{ "message": "invalid_vehicle" }
+```
+- ###### 500 Internal Server Error
+```javascript
+{ "error": "exception message" }
+```
+---
+##### **PATCH** `change/` 
+**body request:**
+```javascript
+{
+    "id": 1,
+    "number": 2020,
+    "license_plate": "ABC-1234",
+    "company_id": 3
+}
+```
+**responses:**
+- ###### 202 Accepted
+```javascript
+{ "message": "vehicle_changed" }
+```
+- ###### 304 Not modified
+```javascript
+{ "message": "vehicle_not_changed" }
+```
+- ###### 500 Internal Server Error
+```javascript
+{ "error": "exception message" }
+```
+---
+##### **DELETE** `remove/:id` 
+**uri request:** `remove/1`
+
+**responses:**
+- ###### 200 Accepted 
+```javascript
+{ "message": "vehicle_deleted" }
+```
+- ###### 304 Not modified
+```javascript
+{ "message": "vehicle_not_deleted" }
+```
+- ###### 500 Internal Server Error
+```javascript
+{ "error": "exception message" }
+```
+---
+
