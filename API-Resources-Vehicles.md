@@ -24,17 +24,17 @@ The vehicle is the most important entity in the system, since it will always be 
 ### API
 #### `/api/vehicles`
 
-| authorized for | method | route | description |
+| route | method | authorized for | description |
 |----------------|:------:|-----|-------------|
-| all | **GET** | `/get/:id` | search for a specific vehicle |
-| all | **GET** | `/` | search for all vehicles |
-| all | **GET** | `/search?query=` | searches and filters all vehicles by a parameter |
-| all | **GET** | `/garage` | searches for all vehicles in the garage |
-| all | **POST** | `/arrival/:id` | register a vehicle entering in the garage |
-| all | **PUT** | `/departure/:id` | register a vehicle leaving the garage |
-| manager, admin | **POST** | `/add` | add a vehicle to the system |
-| manager, admin | **PATCH** | `/change` | updates a vehicle's data in the system |
-| manager, admin | **DELETE** | `/remove/:id` | inactivates a vehicle in the system |
+| `/get/:id` | **GET** | `all` | search for a specific vehicle |
+| `/` | **GET** | `all` | search for all vehicles |
+| `/search?query=` | **GET** | `all` | searches and filters all vehicles by a parameter |
+| `/garage` | **GET** | `all` | searches for all vehicles in the garage |
+| `/arrival/:id` | **POST** | `all` | register a vehicle entering in the garage |
+| `/departure/:id` | **PUT** | `all` | register a vehicle leaving the garage |
+| `/add` | **POST** | `manager`, `admin` | add a vehicle to the system |
+| `/change` | **PATCH** | `manager`, `admin` | updates a vehicle's data in the system |
+| `/remove/:id` | **DELETE** | `manager`, `admin` | inactivates a vehicle in the system |
 
 #### Requests & Responses
 ##### **GET** `/get/:id` 
