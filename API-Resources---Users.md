@@ -111,7 +111,7 @@ Users are the entities that handle the system, it will serve both for authentica
 ```javascript
 { "user_added": { User } }
 ```
-- ###### 406 Not acceptable
+- ###### 406 Not Acceptable
 ```javascript
 { "message": "invalid_user" }
 ```
@@ -134,7 +134,7 @@ Users are the entities that handle the system, it will serve both for authentica
 ```javascript
 { "message": "email_sended" }
 ```
-- ###### 304 Not modified
+- ###### 304 Not Modified
 ```javascript
 { "message": "email_not_sended" }
 ```
@@ -156,7 +156,7 @@ Users are the entities that handle the system, it will serve both for authentica
 ```javascript
 { "message": "password_defined" }
 ```
-- ###### 304 Not modified
+- ###### 304 Not Modified
 ```javascript
 { "message": "password_not_defined" }
 ```
@@ -180,7 +180,7 @@ Users are the entities that handle the system, it will serve both for authentica
 ```javascript
 { "message": "user_changed" }
 ```
-- ###### 304 Not modified
+- ###### 304 Not Modified
 ```javascript
 { "message": "user_not_changed" }
 ```
@@ -193,11 +193,11 @@ Users are the entities that handle the system, it will serve both for authentica
 **uri request:** `remove/1`
 
 **responses:**
-- ###### 200 Accepted 
+- ###### 202 Accepted 
 ```javascript
 { "message": "user_deleted" }
 ```
-- ###### 304 Not modified
+- ###### 304 Not Modified
 ```javascript
 { "message": "user_not_deleted" }
 ```
