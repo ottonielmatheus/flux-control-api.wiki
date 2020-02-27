@@ -24,16 +24,18 @@ The companies are the engines of the system, since they are the ones that have f
 ### API
 #### `/api/companies`
 
-| authorized for | method | route | description |
+| route | method | authorized for | description |
 |----------------|:------:|-----|-------------|
-| all | **GET** | `/get/:id` | search for a specific company |
-| all | **GET** | `/` | search for all companies |
-| all | **GET** | `fleet/:id` | get a company's fleet |
-| manager, admin | **POST** | `/add` | add a company to the system |
-| manager, admin | **PATCH** | `/change` | updates a company's data in the system |
-| manager, admin | **DELETE** | `/remove/:id` | inactivates a company in the system |
+| `/get/:id` | **GET** | `all` | search for a specific company |
+| `/` | **GET** | `all` | search for all companies |
+| `fleet/:id` | **GET** | `all` | get a company's fleet |
+| `/add` | **POST** | `manager`, `admin` | add a company to the system |
+| `/change` | **PATCH** | `manager`, `admin` | updates a company's data in the system |
+| `/remove/:id` | **DELETE** | `manager`, `admin` | inactivates a company in the system |
 
 #### Requests & Responses
+- **Observation:** All users who do not have a position to access a given route will result in **403 forbidden**
+
 ##### **GET** `/get/:id` 
 **uri request:** `/get/1`
 
