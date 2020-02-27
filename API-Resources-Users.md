@@ -26,18 +26,20 @@ Users are the entities that handle the system, it will serve both for authentica
 ### API
 #### `/api/users`
 
-| authorized for | method | route | description |
+| route | method | authorized for | description |
 |----------------|:------:|-----|-------------|
-| anonymous | **POST** | `/login` | authenticates the user in the system |
-| all | **GET** | `/get/:id` | search for a specific user |
-| all | **GET** | `/` | search for all users |
-| manager, admin | **POST** | `/add` | add a user to the system |
-| manager, admin | **POST** | `/requestPassword` | sends a new password request to an user |
-| anonymous | **PUT** | `/setPassword` | sets the password for a specific user |
-| manager, admin | **PATCH** | `/change` | updates a user's data in the system |
-| manager, admin | **DELETE** | `/remove/:id` | inactivates a user in the system |
+| `/login`| **POST** | no auth needed | authenticates the user in the system |
+| `/get/:id`| **GET** | `all`  | search for a specific user |
+| `/` | **GET** | `all` | search for all users |
+| `/add`| **POST** | `manager`, `admin`  | add a user to the system |
+| `/requestPassword` | **POST** | `manager`, `admin` | sends a new password request to an user |
+| `/setPassword` | **PUT** | no auth needed | sets the password for a specific user |
+| `/change` | **PATCH** | `manager`, `admin` | updates a user's data in the system |
+| `/remove/:id` | **DELETE** | `manager`, `admin` | inactivates a user in the system |
 
 #### Requests & Responses
+ - **Observation:** All users who do not have a position to access a given route will result in **403 forbidden**
+
 ##### **POST** `/login`
 **body request:**
 ```javascript
