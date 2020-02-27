@@ -11,11 +11,11 @@ Users are the entities that handle the system, it will serve both for authentica
 | **token_id** | string | is a temporary key for the user to perform some action |
 
 #### Client object
-```JSON
+```javascript
 {
     "id": 1,
     "name": "Fulano de Tal",
-    "email": "email@example.com"
+    "email": "email@example.com",
     "role": "operator" | "manager" | "admin"
 }
 ```
@@ -36,7 +36,7 @@ Users are the entities that handle the system, it will serve both for authentica
 #### Requests & Responses
 ##### **POST** `/login`
 **body request:**
-```JSON
+```javascript
 {
     "email": "email@example.com",
     "password": "mypassword123"
@@ -44,18 +44,18 @@ Users are the entities that handle the system, it will serve both for authentica
 ```
 **responses:**
 - ###### 200 OK
-```JSON
+```javascript
 {
     "token": "bearer token",
     "message": "user_authenticated"
 }
 ```
 - ###### 401 Unauthorized
-```JSON
+```javascript
 { "message": "wrong_credentials" }
 ```
 - ###### 500 Internal Server Error
-```JSON
+```javascript
 { "error": "exception message" }
 ```
 ---
@@ -64,15 +64,15 @@ Users are the entities that handle the system, it will serve both for authentica
 
 **responses:**
 - ###### 200 OK
-```JSON
+```javascript
 { "user": { User } }
 ```
 - ###### 404 Not Found
-```JSON
+```javascript
 { "message": "user_not_found" }
 ```
 - ###### 500 Internal Server Error
-```JSON
+```javascript
 { "error": "exception message" }
 ```
 ---
@@ -81,21 +81,21 @@ Users are the entities that handle the system, it will serve both for authentica
 
 **responses:**
 - ###### 200 OK
-```JSON
+```javascript
 { "items": [{ User }, ...] }
 ```
 - ###### 404 Not Found
-```JSON
+```javascript
 { "message": "no_user_registered" }
 ```
 - ###### 500 Internal Server Error
-```JSON
+```javascript
 { "error": "exception message" }
 ```
 ---
 ##### **POST** `add/` 
 **body request:**
-```JSON
+```javascript
 {
     "id": 1,
     "name": "Fulano de Tal",
@@ -105,21 +105,21 @@ Users are the entities that handle the system, it will serve both for authentica
 ```
 **responses:**
 - ###### 201 Created
-```JSON
+```javascript
 { "user_added": { User } }
 ```
 - ###### 406 Not acceptable
-```JSON
+```javascript
 { "message": "invalid_user" }
 ```
 - ###### 500 Internal Server Error
-```JSON
+```javascript
 { "error": "exception message" }
 ```
 ---
 ##### **POST** `requestPassword/` 
 **body request:**
-```JSON
+```javascript
 {
     "id": 1,
     "name": "Fulano de Tal",
@@ -128,21 +128,21 @@ Users are the entities that handle the system, it will serve both for authentica
 ```
 **responses:**
 - ###### 202 Accepted
-```JSON
+```javascript
 { "message": "email_sended" }
 ```
 - ###### 304 Not modified
-```JSON
+```javascript
 { "message": "email_not_sended" }
 ```
 - ###### 500 Internal Server Error
-```JSON
+```javascript
 { "error": "exception message" }
 ```
 ---
 ##### **PUT** `setPassword/` 
 **body request:**
-```JSON
+```javascript
 {
     "password": "mypassword123",
     "token_id": "token"
@@ -150,21 +150,21 @@ Users are the entities that handle the system, it will serve both for authentica
 ```
 **responses:**
 - ###### 202 Accepted
-```JSON
+```javascript
 { "message": "password_defined" }
 ```
 - ###### 304 Not modified
-```JSON
+```javascript
 { "message": "password_not_defined" }
 ```
 - ###### 500 Internal Server Error
-```JSON
+```javascript
 { "error": "exception message" }
 ```
 ---
 ##### **PATCH** `change/` 
 **body request:**
-```JSON
+```javascript
 {
     "id": 1,
     "name": "Fulano de Tal",
@@ -174,15 +174,15 @@ Users are the entities that handle the system, it will serve both for authentica
 ```
 **responses:**
 - ###### 202 Accepted
-```JSON
+```javascript
 { "message": "user_changed" }
 ```
 - ###### 304 Not modified
-```JSON
+```javascript
 { "message": "user_not_changed" }
 ```
 - ###### 500 Internal Server Error
-```JSON
+```javascript
 { "error": "exception message" }
 ```
 ---
@@ -191,15 +191,15 @@ Users are the entities that handle the system, it will serve both for authentica
 
 **responses:**
 - ###### 200 Accepted 
-```JSON
+```javascript
 { "message": "user_deleted" }
 ```
 - ###### 304 Not modified
-```JSON
+```javascript
 { "message": "user_not_deleted" }
 ```
 - ###### 500 Internal Server Error
-```JSON
+```javascript
 { "error": "exception message" }
 ```
 ---
