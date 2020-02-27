@@ -8,7 +8,7 @@ The companies are the engines of the system, since they are the ones that have f
 | **thumbnail** | string | used for show company logo |
 | **color** | string | used to assist in identification in graphics, etc... |
 | **created_at** | datetime | indicates the date this company was entered into the system |
-| **inactive** | boolean | indicates whether the user is active or not in the system |
+| **inactive** | boolean | indicates whether the company is active or not in the system |
 
 #### Client object
 ```javascript
