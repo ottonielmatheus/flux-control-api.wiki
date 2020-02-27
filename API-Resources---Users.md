@@ -9,6 +9,8 @@ Users are the entities that handle the system, it will serve both for authentica
 | **password** | string | user validation |
 | **role** | string | is the user's role in the system, used to limit or authorize access to resources |
 | **token_id** | string | is a temporary key for the user to perform some action |
+| **created_at** | datetime | indicates the date this user was entered into the system |
+| **inactive** | boolean | indicates whether the user is active or not in the system |
 
 #### Client object
 ```javascript
@@ -16,7 +18,9 @@ Users are the entities that handle the system, it will serve both for authentica
     "id": 1,
     "name": "Fulano de Tal",
     "email": "email@example.com",
-    "role": "operator" | "manager" | "admin"
+    "role": "operator" | "manager" | "admin",
+    "created_at": "2020-02-20T01:20:00.000Z",
+    "inactive": 0
 }
 ```
 ### API
