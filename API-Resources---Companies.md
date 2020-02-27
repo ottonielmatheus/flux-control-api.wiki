@@ -90,7 +90,7 @@ The companies are the engines of the system, since they are the ones that have f
 ```javascript
 {
     "name": "Empresa Tal",
-    "thumbnail": "http://image-url.com/image.png",
+    "thumbnail": { File (png | jpg | jpeg) },
     "color": "#F1F1F1"
 }
 ```
