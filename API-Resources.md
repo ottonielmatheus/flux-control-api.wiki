@@ -1,18 +1,28 @@
 ## Users
 Users are the entities that handle the system, it will serve both for authentication and for signing actions performed on the system.
 
-| prop | description |
-|------|-------------|
-| name | used to identify the user |
-| email | used for sigin on the system and for sending system notifications |
-| password | user validation |
-| role | is the user's role in the system, used to limit or authorize access to resources |
-| token_id | is a temporary key for the user to perform some action |
+| prop | type | description |
+|------|------|-------------|
+| **id** | int | used by the system for identification |
+| **name** | string | used to identify the user |
+| **email** | string | used for sigin on the system and for sending system notifications |
+| **password** | string | user validation |
+| **role** | string | is the user's role in the system, used to limit or authorize access to resources |
+| **token_id** | string | is a temporary key for the user to perform some action |
 
+#### Client object
+```JSON
+{
+    "id": 1,
+    "name": "Fulano de Tal",
+    "email": "email@example.com"
+    "role": "operator" | "manager" | "admin"
+}
+```
 ### API
 #### `/api/users`
 
-| authorized for | method | uri | description |
+| authorized for | method | route | description |
 |----------------|:------:|-----|-------------|
 | anonymous | **POST** | `/login` | authenticates the user in the system |
 | all | **GET** | `/get/:id` | search for a specific user |
@@ -22,4 +32,175 @@ Users are the entities that handle the system, it will serve both for authentica
 | anonymous | **PUT** | `/setPassword` | sets the password for a specific user |
 | manager, admin | **PATCH** | `/change` | updates a user's data in the system |
 | manager, admin | **DELETE** | `/remove/:id` | inactivates a user in the system |
+
+#### Requests & Responses
+##### **POST** `/login`
+**body request:**
+```JSON
+{
+    "email": "email@example.com",
+    "password": "mypassword123"
+}
+```
+**responses:**
+- ###### 200 OK
+```JSON
+{
+    "token": "bearer token",
+    "message": "user_authenticated"
+}
+```
+- ###### 401 Unauthorized
+```JSON
+{ "message": "wrong_credentials" }
+```
+- ###### 500 Internal Server Error
+```JSON
+{ "error": "exception message" }
+```
+---
+##### **GET** `/get/:id` 
+**uri request:** `/get/1`
+
+**responses:**
+- ###### 200 OK
+```JSON
+{ "user": { User } }
+```
+- ###### 404 Not Found
+```JSON
+{ "message": "user_not_found" }
+```
+- ###### 500 Internal Server Error
+```JSON
+{ "error": "exception message" }
+```
+---
+##### **GET** `/` 
+**uri request:** `/`
+
+**responses:**
+- ###### 200 OK
+```JSON
+{ "items": [{ User }, ...] }
+```
+- ###### 404 Not Found
+```JSON
+{ "message": "no_user_registered" }
+```
+- ###### 500 Internal Server Error
+```JSON
+{ "error": "exception message" }
+```
+---
+##### **POST** `add/` 
+**body request:**
+```JSON
+{
+    "id": 1,
+    "name": "Fulano de Tal",
+    "email": "email@example.com",
+    "role": "operator" | "manager" | "admin"
+}
+```
+**responses:**
+- ###### 201 Created
+```JSON
+{ "user_added": { User } }
+```
+- ###### 406 Not acceptable
+```JSON
+{ "message": "invalid_user" }
+```
+- ###### 500 Internal Server Error
+```JSON
+{ "error": "exception message" }
+```
+---
+##### **POST** `requestPassword/` 
+**body request:**
+```JSON
+{
+    "id": 1,
+    "name": "Fulano de Tal",
+    "email": "email@example.com"
+}
+```
+**responses:**
+- ###### 202 Accepted
+```JSON
+{ "message": "email_sended" }
+```
+- ###### 304 Not modified
+```JSON
+{ "message": "email_not_sended" }
+```
+- ###### 500 Internal Server Error
+```JSON
+{ "error": "exception message" }
+```
+---
+##### **PUT** `setPassword/` 
+**body request:**
+```JSON
+{
+    "password": "mypassword123",
+    "token_id": "token"
+}
+```
+**responses:**
+- ###### 202 Accepted
+```JSON
+{ "message": "password_defined" }
+```
+- ###### 304 Not modified
+```JSON
+{ "message": "password_not_defined" }
+```
+- ###### 500 Internal Server Error
+```JSON
+{ "error": "exception message" }
+```
+---
+##### **PATCH** `change/` 
+**body request:**
+```JSON
+{
+    "id": 1,
+    "name": "Fulano de Tal",
+    "email": "email@example.com",
+    "role": "operator" | "manager" | "admin"
+}
+```
+**responses:**
+- ###### 202 Accepted
+```JSON
+{ "message": "user_changed" }
+```
+- ###### 304 Not modified
+```JSON
+{ "message": "user_not_changed" }
+```
+- ###### 500 Internal Server Error
+```JSON
+{ "error": "exception message" }
+```
+---
+##### **DELETE** `remove/:id` 
+**uri request:** `remove/1`
+
+**responses:**
+- ###### 200 Accepted 
+```JSON
+{ "message": "user_deleted" }
+```
+- ###### 304 Not modified
+```JSON
+{ "message": "user_not_deleted" }
+```
+- ###### 500 Internal Server Error
+```JSON
+{ "error": "exception message" }
+```
+---
 
