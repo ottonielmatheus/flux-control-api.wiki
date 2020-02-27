@@ -28,11 +28,11 @@ The records are the basis of the system, everything surrounds this, because the 
 ### API
 #### `/api/flow/records`
 
-| authorized for | method | route | description |
+| route | method | authorized for | description |
 |----------------|:------:|-----|-------------|
-| all | **GET** | `/get/:id` | search for a specific record |
-| all | **GET** | `/` | search for all record |
-| manager, admin | **DELETE** | `/remove/:id` | inactivates a record in the system |
+| `/get/:id` | **GET** | `all` | search for a specific record |
+| `/` | **GET** | `all` | search for all record |
+| `/remove/:id` | **DELETE** | `manager`, `admin` | inactivates a record in the system |
 
 #### Requests & Responses
 ##### **GET** `/get/:id` 
