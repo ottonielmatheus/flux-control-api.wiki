@@ -101,7 +101,6 @@ Users are the entities that handle the system, it will serve both for authentica
 **body request:**
 ```javascript
 {
-    "id": 1,
     "name": "Fulano de Tal",
     "email": "email@example.com",
     "role": "operator" | "manager" | "admin"
