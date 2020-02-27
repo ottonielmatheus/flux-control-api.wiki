@@ -99,7 +99,7 @@ The companies are the engines of the system, since they are the ones that have f
 ```javascript
 { "company_added": { Company } }
 ```
-- ###### 406 Not acceptable
+- ###### 406 Not Acceptable
 ```javascript
 { "message": "invalid_company" }
 ```
@@ -123,7 +123,7 @@ The companies are the engines of the system, since they are the ones that have f
 ```javascript
 { "message": "company_changed" }
 ```
-- ###### 304 Not modified
+- ###### 304 Not Modified
 ```javascript
 { "message": "company_not_changed" }
 ```
@@ -136,11 +136,11 @@ The companies are the engines of the system, since they are the ones that have f
 **uri request:** `remove/1`
 
 **responses:**
-- ###### 200 Accepted 
+- ###### 202 Accepted 
 ```javascript
 { "message": "company_deleted" }
 ```
-- ###### 304 Not modified
+- ###### 304 Not Modified
 ```javascript
 { "message": "company_not_deleted" }
 ```
