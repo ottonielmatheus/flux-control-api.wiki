@@ -32,8 +32,8 @@ Users are the entities that handle the system, it will serve both for authentica
 | `/get/:id`| **GET** | `all`  | search for a specific user |
 | `/` | **GET** | `all` | search for all users |
 | `/add`| **POST** | `manager`, `admin`  | add a user to the system |
-| `/requestPassword` | **POST** | `manager`, `admin` | sends a new password request to an user |
-| `/setPassword` | **PUT** | no auth needed | sets the password for a specific user |
+| `/request-password` | **POST** | `manager`, `admin` | sends a new password request to an user |
+| `/set-password` | **PUT** | no auth needed | sets the password for a specific user |
 | `/change` | **PATCH** | `manager`, `admin` | updates a user's data in the system |
 | `/remove/:id` | **DELETE** | `manager`, `admin` | inactivates a user in the system |
 
@@ -122,7 +122,7 @@ Users are the entities that handle the system, it will serve both for authentica
 { "error": "exception message" }
 ```
 ---
-##### **POST** `requestPassword/` 
+##### **POST** `request-password/` 
 **body request:**
 ```javascript
 {
@@ -145,7 +145,7 @@ Users are the entities that handle the system, it will serve both for authentica
 { "error": "exception message" }
 ```
 ---
-##### **PUT** `setPassword/` 
+##### **PUT** `set-password/` 
 **body request:**
 ```javascript
 {
