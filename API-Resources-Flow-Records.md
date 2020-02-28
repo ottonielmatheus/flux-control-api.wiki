@@ -35,7 +35,7 @@ The records are the basis of the system, everything surrounds this, because the 
 | `/remove/:id` | **DELETE** | `manager`, `admin` | inactivates a record in the system |
 
 #### Requests & Responses
-- **Observation:** All users who do not have a position to access a given route will result in **403 forbidden**
+- **Observation:** All users who don't have a position to access a given route will result in **403 forbidden**
 
 ##### **GET** `/get/:id` 
 **uri request:** `/get/1`
