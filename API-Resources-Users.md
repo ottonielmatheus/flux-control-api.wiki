@@ -38,7 +38,7 @@ Users are the entities that handle the system, it will serve both for authentica
 | `/remove/:id` | **DELETE** | `manager`, `admin` | inactivates a user in the system |
 
 #### Requests & Responses
-  - **Observation:** All users who don't have a position to access a given route will result in **403 forbidden**
+ - **Observation:** All users who don't have a position to access a given route will result in **403 forbidden**
 
 ##### **POST** `/login`
 **body request:**
