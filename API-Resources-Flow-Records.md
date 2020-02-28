@@ -26,7 +26,7 @@ The records are the basis of the system, everything surrounds this, because the 
 }
 ```
 ### API
-#### `/api/flow/records`
+#### `/api/flow-records`
 
 | route | method | authorized for | description |
 |----------------|:------:|-----|-------------|
