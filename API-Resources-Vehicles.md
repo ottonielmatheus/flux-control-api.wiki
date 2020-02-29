@@ -6,6 +6,7 @@ The vehicle is the most important entity in the system, since it will always be 
 | **id** | int | used by the system for identification |
 | **number** | int | used to identify the a vehicle from a company |
 | **license_plate** | string | used to identify vehicle |
+| **last_record** | LastRecord | indicates the last entry or exit record for this vehicle |
 | **company_id** | int | used to indicate which company it belongs to |
 | **created_at** | datetime | indicates the date this vehicle was entered into the system |
 | **inactive** | boolean | indicates whether the vehicle is active or not in the system |
