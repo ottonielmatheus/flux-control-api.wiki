@@ -17,7 +17,7 @@ The vehicle is the most important entity in the system, since it will always be 
     "id": 1,
     "number": 2020,
     "license_plate": "ABC-1234",
-    "last_record": { moment: "2020-02-20T01:20:00.000Z", departure: true }
+    "last_record": { moment: "2020-02-20T01:20:00.000Z", onGarage: true }
     "company_id": 3,
     "created_at": "2020-02-20T01:20:00.000Z",
     "inactive": 0
